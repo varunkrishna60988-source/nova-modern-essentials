@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA. — Premium Modern Essentials</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i data-lucide="check-circle" class="toast-icon"></i>
+        <span id="toast-message">Item added to cart</span>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>Free Express Shipping on Orders Over ₹2,999 | Use Code: NOVA10</p>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open Menu">
+                <i data-lucide="menu"></i>
+            </button>
+            
+            <a href="#" class="brand-logo" onclick="navigateTo('home'); return false;">NOVA.</a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active" onclick="navigateTo('home'); return false;">Home</a>
+                <a href="#shop" class="nav-link" onclick="navigateTo('shop'); return false;">Shop</a>
+                <a href="#categories" class="nav-link" onclick="navigateTo('categories'); return false;">Categories</a>
+                <a href="#shop" class="nav-link" onclick="filterByCategory('New Arrivals'); navigateTo('shop'); return false;">New Arrivals</a>
+                <a href="#about" class="nav-link" onclick="navigateTo('about'); return false;">About</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="action-btn" id="search-toggle-btn" aria-label="Search">
+                    <i data-lucide="search"></i>
+                </button>
+                <button class="action-btn" id="wishlist-btn" aria-label="Wishlist" onclick="openWishlistDrawer()">
+                    <i data-lucide="heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </button>
+                <button class="action-btn" id="cart-btn" aria-label="Cart" onclick="openCartDrawer()">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Bar Overlay -->
+        <div class="search-overlay" id="search-overlay">
+            <div class="search-container">
+                <i data-lucide="search" class="search-icon-input"></i>
+                <input type="text" id="live-search-input" placeholder="Search across products, categories, essentials..." autocomplete="off">
+                <button class="search-close-btn" id="search-close-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="mobile-drawer-header">
+            <span class="brand-logo">NOVA.</span>
+            <button class="close-drawer-btn" id="close-mobile-drawer">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="mobile-drawer-links">
+            <a href="#home" onclick="navigateTo('home'); closeMobileDrawer();">Home</a>
+            <a href="#shop" onclick="navigateTo('shop'); closeMobileDrawer();">Shop</a>
+            <a href="#categories" onclick="navigateTo('categories'); closeMobileDrawer();">Categories</a>
+            <a href="#shop" onclick="filterByCategory('New Arrivals'); navigateTo('shop'); closeMobileDrawer();">New Arrivals</a>
+            <a href="#about" onclick="navigateTo('about'); closeMobileDrawer();">About</a>
+        </div>
+    </div>
+    <div class="drawer-backdrop" id="mobile-backdrop"></div>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+
+        <!-- HOME VIEW -->
+        <div id="view-home" class="view-section active">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <span class="hero-tag">NEW COLLECTION 2025</span>
+                    <h1 class="hero-title">Discover Your Everyday Essentials.</h1>
+                    <p class="hero-subtitle">Explore thoughtfully selected products designed for your lifestyle, combining uncompromising quality with minimalist design.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="navigateTo('shop')">Shop Now <i data-lucide="arrow-right"></i></button>
+                        <button class="btn btn-outline" onclick="navigateTo('categories')">Explore Collection</button>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200" alt="Minimalist Fashion Shopping" class="hero-img">
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="section categories-section" id="categories">
+                <div class="section-header">
+                    <h2 class="section-title">Shop by Category</h2>
+                    <p class="section-subtitle">Explore curated collections crafted for modern living.</p>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card" onclick="filterByCategory('Electronics'); navigateTo('shop');">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=600" alt="Electronics">
+                        <div class="category-info">
+                            <h3>Electronics</h3>
+                            <span>Explore <i data-lucide="arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Fashion'); navigateTo('shop');">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=600" alt="Fashion">
+                        <div class="category-info">
+                            <h3>Fashion</h3>
+                            <span>Explore <i data-lucide="arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Accessories'); navigateTo('shop');">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600" alt="Accessories">
+                        <div class="category-info">
+                            <h3>Accessories</h3>
+                            <span>Explore <i data-lucide="arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Home & Living'); navigateTo('shop');">
+                        <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=600" alt="Home & Living">
+                        <div class="category-info">
+                            <h3>Home & Living</h3>
+                            <span>Explore <i data-lucide="arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Beauty'); navigateTo('shop');">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=600" alt="Beauty">
+                        <div class="category-info">
+                            <h3>Beauty</h3>
+                            <span>Explore <i data-lucide="arrow-right"></i></span>
+                        </div>
+                    </div>
+                    <div class="category-card" onclick="filterByCategory('Footwear'); navigateTo('shop');">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600" alt="Footwear">
+                        <div class="category-info">
+                            <h3>Footwear</h3>
+                            <span>Explore <i data-lucide="arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Highlights -->
+            <section class="section highlights-section">
+                <div class="highlight-banner">
+                    <div class="highlight-text">
+                        <span class="hero-tag">LIMITED EDITION</span>
+                        <h2>Upgrade Your Lifestyle.</h2>
+                        <p>Quality products. Exceptional experiences. Discover our finest curation of minimalist masterpieces.</p>
+                        <button class="btn btn-primary" onclick="navigateTo('shop')">Shop Collection</button>
+                    </div>
+                    <div class="highlight-image">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=1000" alt="Upgrade Lifestyle">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Brand Values -->
+            <section class="section values-section">
+                <div class="values-grid">
+                    <div class="value-item">
+                        <i data-lucide="truck"></i>
+                        <h4>Free Global Shipping</h4>
+                        <p>On all orders above ₹2,999 with carbon-neutral delivery.</p>
+                    </div>
+                    <div class="value-item">
+                        <i data-lucide="shield-check"></i>
+                        <h4>2-Year Warranty</h4>
+                        <p>Guaranteed craftsmanship and durable material excellence.</p>
+                    </div>
+                    <div class="value-item">
+                        <i data-lucide="refresh-cw"></i>
+                        <h4>Hassle-Free Returns</h4>
+                        <p>30-day effortless return policy for complete peace of mind.</p>
+                    </div>
+                    <div class="value-item">
+                        <i data-lucide="headphones"></i>
+                        <h4>24/7 Concierge</h4>
+                        <p>Dedicated support team ready to assist you anytime.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SHOP VIEW -->
+        <div id="view-shop" class="view-section">
+            <div class="shop-header-banner">
+                <h1>Our Catalog</h1>
+                <p>Explore our complete inventory of thoughtfully engineered essentials.</p>
+            </div>
+
+            <div class="shop-container">
+                <!-- Filters & Controls Bar -->
+                <div class="shop-controls-bar">
+                    <div class="category-pills" id="category-pills">
+                        <button class="pill active" onclick="filterCategory('All', this)">All</button>
+                        <button class="pill" onclick="filterCategory('Electronics', this)">Electronics</button>
+                        <button class="pill" onclick="filterCategory('Fashion', this)">Fashion</button>
+                        <button class="pill" onclick="filterCategory('Accessories', this)">Accessories</button>
+                        <button class="pill" onclick="filterCategory('Home & Living', this)">Home & Living</button>
+                        <button class="pill" onclick="filterCategory('Beauty', this)">Beauty</button>
+                        <button class="pill" onclick="filterCategory('Footwear', this)">Footwear</button>
+                        <button class="pill" onclick="filterCategory('New Arrivals', this)">New Arrivals</button>
+                    </div>
+
+                    <div class="sorting-wrapper">
+                        <label for="sort-select"><i data-lucide="sliders-horizontal"></i> Sort by:</label>
+                        <select id="sort-select" onchange="sortProducts(this.value)">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="newest">Newest First</option>
+                            <option value="popularity">Popularity (Rating)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Active Search & Filter Info -->
+                <div class="active-filters-info" id="active-filters-info" style="display: none;">
+                    <span id="filter-status-text">Showing results</span>
+                    <button class="clear-filter-btn" onclick="clearAllFilters()">Clear Filters <i data-lucide="x"></i></button>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="product-grid" id="product-grid">
+                    <!-- Products injected dynamically via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="empty-state" style="display: none;">
+                    <i data-lucide="package-search" class="empty-icon"></i>
+                    <h3>No products found</h3>
+                    <p>We couldn't find any items matching your criteria. Try adjusting your search or filters.</p>
+                    <button class="btn btn-primary" onclick="clearAllFilters()">Reset Filters</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODUCT DETAIL VIEW -->
+        <div id="view-product-detail" class="view-section">
+            <div class="product-detail-container">
+                <button class="back-btn" onclick="navigateTo('shop')">
+                    <i data-lucide="arrow-left"></i> Back to Shopping
+                </button>
+                
+                <div class="product-detail-grid" id="product-detail-content">
+                    <!-- Injected dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT VIEW -->
+        <div id="view-about" class="view-section">
+            <div class="about-hero">
+                <h1>About NOVA.</h1>
+                <p>Redefining modern living through meticulous design, sustainable practices, and timeless aesthetics.</p>
+            </div>
+            <div class="about-content">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3>Our Philosophy</h3>
+                        <p>Founded in 2023, NOVA. was born out of a desire to strip away the superfluous and focus on what truly matters. We believe that everyday objects should be functional, beautiful, and responsibly made.</p>
+                        <p>Every product in our catalog is hand-selected and rigorously tested to ensure it meets our strict standards of craftsmanship and durability.</p>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&q=80&w=800" alt="Minimalist Interior">
+                    </div>
+                </div>
+                <div class="about-grid reverse">
+                    <div class="about-text">
+                        <h3>Sustainable Future</h3>
+                        <p>We are deeply committed to reducing our environmental footprint. From 100% recyclable packaging to partnering with ethical, fair-trade manufacturers, sustainability is embedded in our DNA.</p>
+                        <p>When you choose NOVA., you are investing in a cleaner, more thoughtful tomorrow.</p>
+                    </div>
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=800" alt="Sustainable Craft">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <h2>Stay in the Loop.</h2>
+            <p>Get updates on new arrivals, exclusive offers, and design inspiration directly in your inbox.</p>
+            <form class="newsletter-form" id="newsletter-form" onsubmit="handleNewsletterSubmit(event)">
+                <input type="email" id="newsletter-email" placeholder="Enter your email address..." required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+            <div id="newsletter-message" class="newsletter-message"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <a href="#" class="brand-logo">NOVA.</a>
+                <p>Thoughtfully selected products designed for your everyday lifestyle and modern aesthetic.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Youtube"><i data-lucide="youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigateTo('home')">Home</a></li>
+                    <li><a href="#shop" onclick="navigateTo('shop')">Shop All</a></li>
+                    <li><a href="#categories" onclick="navigateTo('categories')">Categories</a></li>
+                    <li><a href="#about" onclick="navigateTo('about')">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Support</h4>
+                <ul>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Warranty & Repair</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Privacy</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NOVA. All rights reserved. Designed with minimalist precision.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h3>Your Shopping Bag (<span id="cart-drawer-count">0</span>)</h3>
+            <button class="close-drawer-btn" onclick="closeCartDrawer()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="drawer-body" id="cart-items-container">
+            <!-- Cart items injected via JS -->
+        </div>
+        <div class="drawer-footer" id="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">₹0</span>
+            </div>
+            <p class="cart-shipping-note">Shipping & taxes calculated at checkout.</p>
+            <button class="btn btn-primary btn-full" onclick="alert('Proceeding to secure checkout (Frontend Demo). Thank you for shopping with NOVA.!')">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="drawer" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h3>Your Wishlist (<span id="wishlist-drawer-count">0</span>)</h3>
+            <button class="close-drawer-btn" onclick="closeWishlistDrawer()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="drawer-body" id="wishlist-items-container">
+            <!-- Wishlist items injected via JS -->
+        </div>
+    </div>
+
+    <!-- Backdrop -->
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeAllDrawers()"></div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
